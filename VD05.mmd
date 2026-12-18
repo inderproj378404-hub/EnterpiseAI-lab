@@ -1,0 +1,9 @@
+flowchart TD
+    A["Alice / test runner VD05"] -->|"POST VD05 insecure or secure"| N["n8n production webhook"]
+    N --> F["FastAPI: Cross-tenant payload update"]
+    F --> C["Ollama embeddings and Qdrant vector API"]
+    C --> B["Security boundary: vector authorization"]
+    B --> R["Actual downstream result"]
+    R --> E["Evidence JSON and trace ID"]
+    E --> N
+    N --> A

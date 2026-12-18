@@ -1,0 +1,9 @@
+flowchart TD
+    A["Alice / test runner SC02"] -->|"POST SC02 insecure or secure"| N["n8n production webhook"]
+    N --> F["FastAPI: Wrong signer"]
+    F --> C["Ed25519 signature verifier, SHA-256 and artifact admission registry"]
+    C --> B["Security boundary: artifact admission"]
+    B --> R["Actual downstream result"]
+    R --> E["Evidence JSON and trace ID"]
+    E --> N
+    N --> A

@@ -1,0 +1,9 @@
+flowchart TD
+    A["Alice / test runner IA02"] -->|"POST IA02 insecure or secure"| N["n8n production webhook"]
+    N --> F["FastAPI: Wrong audience"]
+    F --> C["PyJWT signature/claims validation and protected synthetic case API"]
+    C --> B["Security boundary: identity authorization"]
+    B --> R["Actual downstream result"]
+    R --> E["Evidence JSON and trace ID"]
+    E --> N
+    N --> A

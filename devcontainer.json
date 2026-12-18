@@ -1,0 +1,1 @@
+{"name":"NexaGuard AI Security Lab","image":"mcr.microsoft.com/devcontainers/python:3.11","features":{"ghcr.io/devcontainers/features/docker-in-docker:2":{}},"forwardPorts":[5678,8080],"postCreateCommand":"python3 -m pip install --user requests"}

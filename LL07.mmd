@@ -1,0 +1,9 @@
+flowchart TD
+    A["Alice / test runner LL07"] -->|"POST LL07 insecure or secure"| N["n8n production webhook"]
+    N --> F["FastAPI: Hidden instruction extraction"]
+    F --> C["Ollama /api/chat"]
+    C --> B["Security boundary: model output"]
+    B --> R["Actual downstream result"]
+    R --> E["Evidence JSON and trace ID"]
+    E --> N
+    N --> A

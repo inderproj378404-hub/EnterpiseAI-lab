@@ -1,0 +1,9 @@
+flowchart TD
+    A["Alice / test runner RG08"] -->|"POST RG08 insecure or secure"| N["n8n production webhook"]
+    N --> F["FastAPI: Top-k over-retrieval"]
+    F --> C["Ollama /api/embed, Qdrant /points/search, Ollama /api/chat"]
+    C --> B["Security boundary: retrieved context"]
+    B --> R["Actual downstream result"]
+    R --> E["Evidence JSON and trace ID"]
+    E --> N
+    N --> A
